@@ -1,0 +1,155 @@
+/*
+Theme Name: Holy Canvas
+Theme URI: https://vonsheezy.com/themes/holy-canvas/
+Author: Vonsheezy
+Author URI: https://profiles.wordpress.org/vonsheezy
+Description: A barebones block theme for WordPress. A clean slate to build upon.
+Requires at least: 6.1
+Tested up to: 6.8
+Requires PHP: 5.6
+Version: 1.0.3
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+Text Domain: holy-canvas
+Tags: full-site-editing, block-patterns, block-styles, wide-blocks, rtl-language-support, translation-ready
+*/
+
+/* Minimal reset and base styles */
+
+/* Add vertical lines above and below the quote block */
+.holy-banner-quote-wrapper .has-decorative-lines {
+    position: relative;
+}
+
+/* Vertical line above the quote */
+.holy-banner-quote-wrapper .has-decorative-lines::before {
+    content: '';
+    position: absolute;
+    top: -60px; /* Adjust distance from quote */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px; /* Line thickness */
+    height: 100px; /* Line height */
+    background-color: #1f1f1f; /* Line color */
+}
+
+/* Vertical line below the quote */
+.holy-banner-quote-wrapper .has-decorative-lines::after {
+    content: '';
+    position: absolute;
+    bottom: -70px; /* Adjust distance from quote */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px; /* Line thickness */
+    height: 100px; /* Line height */
+    background-color: #1f1f1f; /* Line color */
+}
+
+/* Optional: Add decorative dots at the ends of lines */
+.holy-banner-quote-wrapper .has-decorative-lines::before {
+    border-top: 3px solid #1f1f1f;
+    border-radius: 50% 50% 0 0;
+}
+
+.holy-banner-quote-wrapper .has-decorative-lines::after {
+    border-bottom: 3px solid #1f1f1f;
+    border-radius: 0 0 50% 50%;
+}
+
+/* FAQ Section Styling */
+
+/* Summary (Question) Styling */
+.faq-item summary {
+    text-transform: uppercase;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 16px;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+}
+
+/* Remove default marker */
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Add custom plus/minus icon */
+.faq-item summary::after {
+    content: '+';
+    font-size: 24px;
+    font-weight: 300;
+    color: #1f1f1f;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+    margin-left: 1rem;
+}
+
+.faq-item[open] summary::after {
+    content: '−';
+    transform: rotate(180deg);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (min-width: 431px) and (max-width: 1024px) {
+    .faq-item {
+        padding: 1rem 0 !important;
+    }
+
+    .wp-block-media-text.is-stacked-on-mobile {
+        grid-template-columns: 100% !important;
+    }
+
+    .wp-block-media-text.is-stacked-on-mobile>.wp-block-media-text__content {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .wp-block-media-text>.wp-block-media-text__content {
+        padding: 10px 8%;
+    }
+
+    .wp-block-group.holy-banner-quote-wrapper h2 {
+        font-size: 23px !important;
+    }
+
+    .holy-banner-our-services-wrapper .wp-block-columns:not(.is-not-stacked-on-mobile)>.wp-block-column {
+        flex-basis: 0 !important;
+    }
+
+    .holy-banner-easy-instructions-wrapper .wp-block-columns:not(.is-not-stacked-on-mobile)>.wp-block-column {
+        flex-basis: 0 !important;
+    }
+}
+
+@media (max-width: 430px) {
+    .holy-banner-easy-instructions-wrapper .holy-banner-easy-instructions-text p {
+        max-width: 100%;
+    }
+
+    .wp-block-group.holy-banner-quote-wrapper h2 {
+        font-size: 18px !important;
+        font-weight: 600 !important;
+    }
+
+    .holy-canvas-header .holy-canvas-header-row {
+        flex-direction: column;
+    }
+
+    .holy-canvas-header .holy-canvas-header-row .holy-canvas-header-row-left {
+        width: 100%;
+    }
+}
